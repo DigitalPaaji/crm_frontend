@@ -85,6 +85,7 @@ import AdminFollowUp from "./pages/admin/AdminFollowUp"
 import GetAllStudents from "./pages/academy/GetAllStudents"
 import ReviewPage from "./pages/admin/ReviewPage"
 import UserReviewPage from "./pages/admin/UserReviewPage"
+import FormPageUser from "./pages/FormPage/FormPageUser"
 function App(): React.JSX.Element {
 
   return (
@@ -176,7 +177,12 @@ transition={Slide}
 
     </Route>
 
-        
+        <Route path="forms"  >
+         <Route  index  element={<FormPageUser />} />
+         {/* <Route  path="user"  element={<UserReviewPage />} /> */}
+
+
+    </Route>
       <Route path="clients" element={<CreaetClients />}  />                                                     
   
 

@@ -22,7 +22,7 @@ import { getUser } from '../store/userSlice';
 import { useDispatch, useSelector } from 'react-redux';
 import { SiGoogleadsense } from "react-icons/si";
 import { IoCreate } from "react-icons/io5";
-import { FaBarsStaggered, FaHandshake } from "react-icons/fa6";
+import { FaBarsStaggered, FaHandshake, FaWpforms } from "react-icons/fa6";
 import { PiStudentBold } from "react-icons/pi";
 
 import GetImage from '../components/GetImage';
@@ -94,16 +94,19 @@ const {info,isLoading,isError}= useSelector(state=>state.user)
         
         { name: "Review Clients", path: "/admin/review", icon: FaHandshake  },
         { name: "Review User", path: "/admin/review/user", icon: Users },
-        // { name: "Teacher", path: "/admin/academy/teachers", icon: FaChalkboardTeacher},
-        // { name: "Active Students", path: "/admin/academy/students", icon: PiStudentBold  },
-        // { name: "All Leads", path: "/admin/academy/leads", icon: SiGoogleadsense},
-        // { name: "Create Leads", path: "/admin/academy/create", icon: IoCreate},
-        // { name: "Subjects", path: "/admin/academy/subjects", icon: FaBarsStaggered},
-        // { name: "Modules", path: "/admin/academy/modules", icon: MdGridOn },
 
       ]
     },
+  { 
+      name: 'Forms', 
+      icon: FaWpforms  ,
+      links: [
+        
+        { name: "Forms Clients", path: "/admin/forms", icon: FaHandshake  },
+        // { name: "Review User", path: "/admin/forms/user", icon: Users },
 
+      ]
+    },
 
 
   { name: 'Message', path:'/admin/message', icon: MessagesSquare },
