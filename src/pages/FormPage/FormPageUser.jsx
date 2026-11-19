@@ -26,6 +26,7 @@ import {
 } from "react-icons/fi";
 import { IoIosArrowForward } from "react-icons/io";
 import { toast } from "react-toastify";
+import { Link } from "react-router-dom";
 
 const FormPageUser = () => {
   const { token } = useSelector((state) => state.token);
@@ -549,7 +550,9 @@ const handelLoginuser = async(id)=>{
                           </span>
                         )}
                       </td>
- <td className="px-6 py-4">
+ <td className="px-6 py-4 flex items-center gap-2 ">
+ <Link to={`/admin/forms/edit/${user._id}`}   className="bg-blue-800 rounded-sm px-2 text-white">Edit</Link>
+
                         <div onClick={()=>handelLoginuser(user._id)} className="bg-green-400/40 flex justify-center cursor-pointer   py-1 gap-1  text-green-900 font-bold rounded-xl "> <IoIosArrowForward  /></div> 
                       </td>
                     </tr>

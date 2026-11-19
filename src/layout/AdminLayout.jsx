@@ -17,6 +17,7 @@ import {
   SquareDashedKanban,
   ClipboardPenLine
 } from 'lucide-react';
+import { TbPackages } from "react-icons/tb"
 import { base_url, portal_url } from '../components/utlis';
 import { getUser } from '../store/userSlice';
 import { useDispatch, useSelector } from 'react-redux';
@@ -27,7 +28,7 @@ import { PiStudentBold } from "react-icons/pi";
 
 import GetImage from '../components/GetImage';
 import { FaChalkboardTeacher, FaUserPlus } from 'react-icons/fa';
-import { MdGridOn, MdPreview } from 'react-icons/md';
+import { MdGridOn, MdOutlineCurrencyRupee, MdPreview } from 'react-icons/md';
 import { GiGraduateCap } from "react-icons/gi";
 
 
@@ -103,6 +104,9 @@ const {info,isLoading,isError}= useSelector(state=>state.user)
       links: [
         
         { name: "Forms Clients", path: "/admin/forms", icon: FaHandshake  },
+        { name: "Package Clients", path: "/admin/forms/packages", icon: TbPackages },
+        { name: "Lead Rate", path: "/admin/forms/lead-rate", icon: MdOutlineCurrencyRupee  },
+
         // { name: "Review User", path: "/admin/forms/user", icon: Users },
 
       ]

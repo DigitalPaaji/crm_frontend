@@ -86,6 +86,9 @@ import GetAllStudents from "./pages/academy/GetAllStudents"
 import ReviewPage from "./pages/admin/ReviewPage"
 import UserReviewPage from "./pages/admin/UserReviewPage"
 import FormPageUser from "./pages/FormPage/FormPageUser"
+import PackageForm from "./pages/FormPage/PackageForm"
+import LeadRate from "./pages/FormPage/LeadRate"
+import EditFormAdmin from "./pages/FormPage/EditFormAdmin"
 function App(): React.JSX.Element {
 
   return (
@@ -179,7 +182,9 @@ transition={Slide}
 
         <Route path="forms"  >
          <Route  index  element={<FormPageUser />} />
-         {/* <Route  path="user"  element={<UserReviewPage />} /> */}
+         <Route  path="packages"  element={<PackageForm />} />
+         <Route  path="edit/:id"  element={<EditFormAdmin />} />
+         <Route  path="lead-rate"  element={<LeadRate />} />
 
 
     </Route>
