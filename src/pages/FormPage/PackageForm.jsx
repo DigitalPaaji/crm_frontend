@@ -124,17 +124,7 @@ const PackageForm = () => {
     setEditPackage(null);
   };
 
-  const handleSaved = (pkg, isEdit) => {
-    if (isEdit) {
-      setAllPackage((prev) =>
-        prev.map((item) => item._id === pkg._id ? pkg : item)
-      );
-    } else {
-      setAllPackage((prev) => [pkg, ...prev]);
-    }
 
-    closeModal();
-  };
 
   return (
     <div className="min-h-screen bg-gray-50 p-4 md:p-7">
@@ -325,7 +315,8 @@ const PackageForm = () => {
           token={token}
           editPackage={editPackage}
           onClose={closeModal}
-          onSaved={handleSaved}
+        
+          fetchData={fetchData}
         />
       )}
     </div>
@@ -361,8 +352,12 @@ const InfoItem = ({ icon, label, value }) => (
 );
 
 
-// Create / Edit Package Component
-const CreatePackage = ({ token, editPackage, onClose, onSaved }) => {
+
+
+
+
+
+const CreatePackage = ({ token, editPackage, onClose,fetchData }) => {
   const isEdit = Boolean(editPackage);
 
   const [formData, setFormData] = useState({
@@ -371,10 +366,12 @@ const CreatePackage = ({ token, editPackage, onClose, onSaved }) => {
     fields: 4,
     price: 0,
     description: "",
+    defaultPackage: false,
   });
 
   const [submitting, setSubmitting] = useState(false);
 
+       
   useEffect(() => {
     if (editPackage) {
       setFormData({
@@ -383,21 +380,39 @@ const CreatePackage = ({ token, editPackage, onClose, onSaved }) => {
         fields: editPackage.fields ?? 4,
         price: editPackage.price ?? 0,
         description: editPackage.description || "",
+        defaultPackage: editPackage.defaultPackage ?? false,
+      });
+    } else {
+      setFormData({
+        title: "",
+        formLimit: 1,
+        fields: 4,
+        price: 0,
+        description: "",
+        defaultPackage: false,
       });
     }
   }, [editPackage]);
 
+  // Handle inputs
   const handleInput = (e) => {
     const { name, value } = e.target;
 
     setFormData((prev) => ({
       ...prev,
-      [name]: ["formLimit", "fields", "price"].includes(name)
-        ? value
-        : value,
+      [name]: value,
     }));
   };
 
+  // Handle default package checkbox
+  const handleDefaultPackage = (e) => {
+    setFormData((prev) => ({
+      ...prev,
+      defaultPackage: e.target.checked,
+    }));
+  };
+
+  // Submit form
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -414,13 +429,15 @@ const CreatePackage = ({ token, editPackage, onClose, onSaved }) => {
         formLimit: Number(formData.formLimit),
         fields: Number(formData.fields),
         price: Number(formData.price),
+        defaultPackage: Boolean(formData.defaultPackage),
       };
 
       const config = {
-        headers: { Authorization: `Bearer ${token}` },
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
       };
 
-      // Update the URL/method if your backend uses a different route.
       const response = isEdit
         ? await axios.put(
             `${review_url}/crm/review/form-package/update/${editPackage._id}`,
@@ -434,20 +451,17 @@ const CreatePackage = ({ token, editPackage, onClose, onSaved }) => {
           );
 
       if (response.data.success) {
-        const savedPackage =
-          response.data.package || {
-            ...editPackage,
-            ...payload,
-          };
+          await fetchData()
 
         toast.success(
           response.data.message ||
             (isEdit ? "Package updated" : "Package created")
         );
 
-        onSaved(savedPackage, isEdit);
+        onClose()
       }
     } catch (error) {
+      console.log(error)
       toast.error(
         error?.response?.data?.message || "Something went wrong"
       );
@@ -458,34 +472,41 @@ const CreatePackage = ({ token, editPackage, onClose, onSaved }) => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/50 p-4">
-      <div className="my-auto w-full max-w-lg overflow-hidden rounded-2xl bg-white shadow-2xl">
+
+      <div className="my-auto w-full max-w-lg overflow-hidden rounded-2xl bg-white shadow-2xl dark:bg-gray-900">
 
         {/* Modal Header */}
-        <div className="flex items-center justify-between border-b px-6 py-5">
+        <div className="flex items-center justify-between border-b border-gray-200 px-6 py-5 dark:border-gray-700">
+
           <div>
-            <h2 className="text-xl font-bold text-gray-800">
+            <h2 className="text-xl font-bold text-gray-800 dark:text-white">
               {isEdit ? "Edit Package" : "Create Package"}
             </h2>
-            <p className="mt-1 text-sm text-gray-400">
+
+            <p className="mt-1 text-sm text-gray-400 dark:text-gray-500">
               Configure your form package details.
             </p>
           </div>
 
           <button
+            type="button"
             onClick={onClose}
-            className="rounded-lg p-2 text-gray-500 hover:bg-gray-100"
+            className="rounded-lg p-2 text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800"
           >
             <FiX size={22} />
           </button>
+
         </div>
 
         {/* Form */}
         <form onSubmit={handleSubmit} className="space-y-4 p-6">
 
+          {/* Package Title */}
           <div>
-            <label className="mb-1.5 block text-sm font-semibold text-gray-700">
+            <label className="mb-1.5 block text-sm font-semibold text-gray-700 dark:text-gray-300">
               Package Title *
             </label>
+
             <input
               type="text"
               name="title"
@@ -493,15 +514,18 @@ const CreatePackage = ({ token, editPackage, onClose, onSaved }) => {
               onChange={handleInput}
               placeholder="e.g. Basic, Premium, Enterprise"
               required
-              className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+              className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm text-gray-900 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 dark:border-gray-700 dark:bg-gray-800 dark:text-white dark:focus:ring-blue-900"
             />
           </div>
 
+          {/* Form Limit & Field Limit */}
           <div className="grid grid-cols-2 gap-4">
+
             <div>
-              <label className="mb-1.5 block text-sm font-semibold text-gray-700">
+              <label className="mb-1.5 block text-sm font-semibold text-gray-700 dark:text-gray-300">
                 Form Limit *
               </label>
+
               <input
                 type="number"
                 name="formLimit"
@@ -509,32 +533,37 @@ const CreatePackage = ({ token, editPackage, onClose, onSaved }) => {
                 value={formData.formLimit}
                 onChange={handleInput}
                 required
-                className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none focus:border-blue-500"
+                className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm text-gray-900 outline-none focus:border-blue-500 dark:border-gray-700 dark:bg-gray-800 dark:text-white"
               />
             </div>
 
             <div>
-              <label className="mb-1.5 block text-sm font-semibold text-gray-700">
+              <label className="mb-1.5 block text-sm font-semibold text-gray-700 dark:text-gray-300">
                 Field Limit *
               </label>
+
               <input
                 type="number"
                 name="fields"
-                // min="1"
+                
                 value={formData.fields}
                 onChange={handleInput}
                 required
-                className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none focus:border-blue-500"
+                className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm text-gray-900 outline-none focus:border-blue-500 dark:border-gray-700 dark:bg-gray-800 dark:text-white"
               />
             </div>
+
           </div>
 
+          {/* Package Price */}
           <div>
-            <label className="mb-1.5 block text-sm font-semibold text-gray-700">
+            <label className="mb-1.5 block text-sm font-semibold text-gray-700 dark:text-gray-300">
               Package Price (₹) *
             </label>
+
             <div className="relative">
               <FiDollarSign className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
+
               <input
                 type="number"
                 name="price"
@@ -542,15 +571,43 @@ const CreatePackage = ({ token, editPackage, onClose, onSaved }) => {
                 value={formData.price}
                 onChange={handleInput}
                 required
-                className="w-full rounded-lg border border-gray-300 py-3 pl-11 pr-4 text-sm outline-none focus:border-blue-500"
+                className="w-full rounded-lg border border-gray-300 bg-white py-3 pl-11 pr-4 text-sm text-gray-900 outline-none focus:border-blue-500 dark:border-gray-700 dark:bg-gray-800 dark:text-white"
               />
             </div>
           </div>
 
+          {/* Default Package */}
+          <div className="flex items-center justify-between rounded-xl border border-gray-200 bg-gray-50 p-4 dark:border-gray-700 dark:bg-gray-800/60">
+
+            <div>
+              <p className="text-sm font-semibold text-gray-800 dark:text-gray-100">
+                Set as Default Package
+              </p>
+
+              <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                Make this the default package for new users.
+              </p>
+            </div>
+
+            <label className="relative inline-flex cursor-pointer items-center">
+              <input
+                type="checkbox"
+                checked={formData.defaultPackage}
+                onChange={handleDefaultPackage}
+                className="peer sr-only"
+              />
+
+              <div className="h-6 w-11 rounded-full bg-gray-300 transition-colors peer-checked:bg-blue-600 peer-focus:ring-4 peer-focus:ring-blue-100 dark:bg-gray-600 dark:peer-focus:ring-blue-900 after:absolute after:left-[2px] after:top-[2px] after:h-5 after:w-5 after:rounded-full after:bg-white after:transition-transform after:content-[''] peer-checked:after:translate-x-5" />
+            </label>
+
+          </div>
+
+          {/* Description */}
           <div>
-            <label className="mb-1.5 block text-sm font-semibold text-gray-700">
+            <label className="mb-1.5 block text-sm font-semibold text-gray-700 dark:text-gray-300">
               Description *
             </label>
+
             <textarea
               name="description"
               value={formData.description}
@@ -558,15 +615,17 @@ const CreatePackage = ({ token, editPackage, onClose, onSaved }) => {
               placeholder="Describe your package..."
               rows={3}
               required
-              className="w-full resize-none rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none focus:border-blue-500"
+              className="w-full resize-none rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm text-gray-900 outline-none focus:border-blue-500 dark:border-gray-700 dark:bg-gray-800 dark:text-white"
             />
           </div>
 
-          <div className="flex gap-3 border-t pt-5">
+          {/* Footer Buttons */}
+          <div className="flex gap-3 border-t border-gray-200 pt-5 dark:border-gray-700">
+
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 rounded-lg border border-gray-300 py-3 text-sm font-semibold text-gray-600 hover:bg-gray-50"
+              className="flex-1 rounded-lg border border-gray-300 py-3 text-sm font-semibold text-gray-600 transition hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800"
             >
               Cancel
             </button>
@@ -574,24 +633,28 @@ const CreatePackage = ({ token, editPackage, onClose, onSaved }) => {
             <button
               type="submit"
               disabled={submitting}
-              className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-blue-600 py-3 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-60"
+              className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-blue-600 py-3 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {submitting ? (
                 <FiRefreshCw className="animate-spin" />
               ) : (
                 <FiSave />
               )}
+
               {submitting
                 ? "Saving..."
                 : isEdit
                 ? "Update Package"
                 : "Create Package"}
             </button>
+
           </div>
+
         </form>
       </div>
     </div>
   );
 };
+
 
 export default PackageForm;
