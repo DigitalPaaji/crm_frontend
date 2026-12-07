@@ -1,8 +1,8 @@
 import axios from 'axios'
 import React, { useEffect, useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
 import { useSelector } from 'react-redux'
-import { review_url } from '../../components/utlis'
+import { base_url, review_url } from '../../components/utlis'
 import {
   FiEdit2,
   FiCheck,
@@ -18,6 +18,7 @@ import {
   FiHash,
   FiLoader,
 } from 'react-icons/fi'
+import { toast } from 'react-toastify'
 
 const SEND_LEAD_OPTIONS = ['null', 'email', 'whatsapp', 'SMS']
 const STATUS_OPTIONS = ['PENDING', 'APPROVED', 'REJECTED', 'SUSPENDED']
@@ -201,7 +202,7 @@ const EditFormAdmin = () => {
   const [client, setClient] = useState(null)
   const [loading, setLoading] = useState(true)
   const [message, setMessage] = useState({ type: '', text: '' })
-
+   const navigate = useNavigate();
   const headers = { Authorization: `Bearer ${token}` }
 
   const fetchData = async () => {
@@ -242,6 +243,26 @@ const EditFormAdmin = () => {
   useEffect(() => {
     fetchData()
   }, [id])
+
+const handelDeleteAccount = async()=>{
+  try {
+    const response = await axios.delete(`${review_url}/crm/review/form-user/delete/${id}`,{ headers })
+     const data = await response.data;
+     if(data.success){
+      toast.success(data.message)
+      navigate(-1)
+    }else{
+       toast.error(data.message)
+      }
+  } catch (error) {
+    toast.error(error?.response?.data?.message)
+  }
+}
+
+
+
+
+
 
   if (loading) {
     return (
@@ -369,6 +390,16 @@ const EditFormAdmin = () => {
           value={formatDate(client.updatedAt)}
           readOnly
         />
+        <div className='text-center p-5'>
+          
+              <button onClick={handelDeleteAccount} className='bg-red-600 text-white px-3 py-1   cursor-pointer rounded-xl '> 
+                Delete Account
+
+          </button>
+          </div>
+        <div>
+          
+        </div>
       </div>
     </div>
   )
