@@ -89,6 +89,9 @@ import FormPageUser from "./pages/FormPage/FormPageUser"
 import PackageForm from "./pages/FormPage/PackageForm"
 import LeadRate from "./pages/FormPage/LeadRate"
 import EditFormAdmin from "./pages/FormPage/EditFormAdmin"
+import RegisterUserPage from "./pages/track/RegisterUserPage"
+import SuperAdminsPage from "./pages/track/SuperAdminsPage"
+import RechagePage from "./pages/track/RechagePage"
 function App(): React.JSX.Element {
 
   return (
@@ -188,6 +191,16 @@ transition={Slide}
 
 
     </Route>
+
+ <Route path="track"  >
+  
+<Route  path="register"  element={<RegisterUserPage />} />
+<Route  path="super_admins"  element={<SuperAdminsPage />} />
+<Route  path="rechageuser"  element={<RechagePage />} />
+
+
+ </Route>
+
       <Route path="clients" element={<CreaetClients />}  />                                                     
   
 
