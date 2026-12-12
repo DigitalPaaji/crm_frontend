@@ -196,7 +196,7 @@ transition={Slide}
   
 <Route  path="register"  element={<RegisterUserPage />} />
 <Route  path="super_admins"  element={<SuperAdminsPage />} />
-<Route  path="rechageuser"  element={<RechagePage />} />
+<Route  path="recharge_user"  element={<RechagePage />} />
 
 
  </Route>

@@ -114,7 +114,7 @@ const {info,isLoading,isError}= useSelector(state=>state.user)
       links: [
         
            {name: "Super Admins", path: "/admin/track/super_admins", icon: FaFileWaveform  },
-           {name: "Rechages", path: "/admin/track/rechageuser", icon: TbRecharging  },
+           {name: "Recharges", path: "/admin/track/recharge_user", icon: TbRecharging  },
            
         // { name: "Package Clients", path: "/admin/forms/packages", icon: TbPackages },
         // { name: "Lead Rate", path: "/admin/forms/lead-rate", icon: MdOutlineCurrencyRupee  },
