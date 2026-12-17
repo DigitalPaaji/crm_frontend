@@ -21,7 +21,7 @@ import { TbPackages, TbRecharging } from "react-icons/tb"
 import { base_url, portal_url } from '../components/utlis';
 import { getUser } from '../store/userSlice';
 import { useDispatch, useSelector } from 'react-redux';
-import { SiGoogleadsense } from "react-icons/si";
+import { SiGoogleadsense, SiProtodotio } from "react-icons/si";
 import { IoCreate } from "react-icons/io5";
 import { FaBarsStaggered, FaFileWaveform, FaHandshake, FaWpforms } from "react-icons/fa6";
 import { PiStudentBold } from "react-icons/pi";
@@ -126,6 +126,7 @@ const {info,isLoading,isError}= useSelector(state=>state.user)
 
 
   { name: 'Message', path:'/admin/message', icon: MessagesSquare },
+  { name: 'Todo', path:'/admin/todo', icon: SiProtodotio },
 
 
 

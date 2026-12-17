@@ -92,6 +92,7 @@ import EditFormAdmin from "./pages/FormPage/EditFormAdmin"
 import RegisterUserPage from "./pages/track/RegisterUserPage"
 import SuperAdminsPage from "./pages/track/SuperAdminsPage"
 import RechagePage from "./pages/track/RechagePage"
+import Todo from "./pages/admin/Todo"
 function App(): React.JSX.Element {
 
   return (
@@ -202,6 +203,7 @@ transition={Slide}
  </Route>
 
       <Route path="clients" element={<CreaetClients />}  />                                                     
+      <Route path="todo" element={<Todo />}  />                                                     
   
 
       </Route>
