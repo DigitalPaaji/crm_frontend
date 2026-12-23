@@ -93,6 +93,7 @@ import RegisterUserPage from "./pages/track/RegisterUserPage"
 import SuperAdminsPage from "./pages/track/SuperAdminsPage"
 import RechagePage from "./pages/track/RechagePage"
 import Todo from "./pages/admin/Todo"
+import AllForms from "./pages/FormPage/AllForms"
 function App(): React.JSX.Element {
 
   return (
@@ -127,7 +128,7 @@ transition={Slide}
         <Route index element={<AdminHomePage />} />
 
 
-<Route path="academy" >
+   <Route path="academy" >
   <Route path="admins"  element={<AdminGetPage />}/>
   <Route path="admins/create"  element={<CreateAdmin />}/>
 <Route  path="admins/:id" element={<EditAdmin />} />
@@ -144,23 +145,23 @@ transition={Slide}
   <Route path="modules"  element={<ChapterPages />}/>
   <Route path="students"  element={<StudentsPageadmin />}/>
   <Route path="students/:id"  element={<GetAllStudents />}/>
-</Route>
+    </Route>
 
 
 
      <Route path="message" element={<MessagePage />} >
    
-<Route index  element={<DefaultMessage />} />
-<Route path=":chatid" element={<MessageCompo />}  />
+    <Route index  element={<DefaultMessage />} />
+    <Route path=":chatid" element={<MessageCompo />}  />
 
 
 
        </Route>
 
- <Route path="on-Board" element={<OnBoardpage />} />
- <Route path="on-Board/:id" element={<OnBoardFullPage />} />
+   <Route path="on-Board" element={<OnBoardpage />} />
+   <Route path="on-Board/:id" element={<OnBoardFullPage />} />
 
-<Route path="settings" element={<SettingPage />} />
+    <Route path="settings" element={<SettingPage />} />
         {/* <Route path="student" element={<StudentPage />} />*/}
         
 
@@ -188,6 +189,7 @@ transition={Slide}
          <Route  index  element={<FormPageUser />} />
          <Route  path="packages"  element={<PackageForm />} />
          <Route  path="edit/:id"  element={<EditFormAdmin />} />
+         <Route  path="all/:id"  element={<AllForms />} />
          <Route  path="lead-rate"  element={<LeadRate />} />
 
 

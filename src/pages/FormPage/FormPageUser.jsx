@@ -27,6 +27,7 @@ import {
 import { IoIosArrowForward } from "react-icons/io";
 import { toast } from "react-toastify";
 import { Link } from "react-router-dom";
+import { TbScanEye } from "react-icons/tb";
 
 const FormPageUser = () => {
   const { token } = useSelector((state) => state.token);
@@ -449,6 +450,9 @@ const handelLoginuser = async(id)=>{
                     Account Status
                   </th>
                   <th className="px-6 py-4 text-xs font-bold text-slate-400 uppercase tracking-wider">
+                    View  Forms
+                  </th>
+                  <th className="px-6 py-4 text-xs font-bold text-slate-400 uppercase tracking-wider">
                   Action
                   </th>
                 </tr>
@@ -535,6 +539,8 @@ const handelLoginuser = async(id)=>{
                         </span>
                       </td>
 
+
+ 
                       {/* ACCOUNT */}
 
                       <td className="px-6 py-4">
@@ -550,6 +556,30 @@ const handelLoginuser = async(id)=>{
                           </span>
                         )}
                       </td>
+
+                       <td className="px-6 py-4  ">
+                        {/* {user.active ? (
+                          <span className="inline-flex items-center gap-2 text-xs font-semibold text-emerald-700">
+                            <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                            Active
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center gap-2 text-xs font-semibold text-red-600">
+                            <span className="w-2 h-2 rounded-full bg-red-500" />
+                            Inactive
+                          </span>
+                        )} */}
+
+
+<div className="flex items-center justify-center">
+  <Link to={`/admin/forms/all/${user._id}`} > <TbScanEye  className="cursor-pointer text-green-700 text-2xl" />
+  </Link>
+</div>
+                      </td>
+
+
+
+
  <td className="px-6 py-4 flex items-center gap-2 ">
  <Link to={`/admin/forms/edit/${user._id}`}   className="bg-blue-800 rounded-sm px-2 text-white">Edit</Link>
 
