@@ -94,6 +94,7 @@ import SuperAdminsPage from "./pages/track/SuperAdminsPage"
 import RechagePage from "./pages/track/RechagePage"
 import Todo from "./pages/admin/Todo"
 import AllForms from "./pages/FormPage/AllForms"
+import QrPage from "./pages/FormPage/QrPage"
 function App(): React.JSX.Element {
 
   return (
@@ -191,6 +192,7 @@ transition={Slide}
          <Route  path="edit/:id"  element={<EditFormAdmin />} />
          <Route  path="all/:id"  element={<AllForms />} />
          <Route  path="lead-rate"  element={<LeadRate />} />
+         <Route  path="whatsaap_qr"  element={<QrPage />} />
 
 
     </Route>

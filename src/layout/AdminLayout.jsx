@@ -22,7 +22,7 @@ import { base_url, portal_url } from '../components/utlis';
 import { getUser } from '../store/userSlice';
 import { useDispatch, useSelector } from 'react-redux';
 import { SiGoogleadsense, SiProtodotio } from "react-icons/si";
-import { IoCreate } from "react-icons/io5";
+import { IoCreate, IoLogoWhatsapp } from "react-icons/io5";
 import { FaBarsStaggered, FaFileWaveform, FaHandshake, FaWpforms } from "react-icons/fa6";
 import { PiStudentBold } from "react-icons/pi";
 
@@ -100,6 +100,7 @@ const {info,isLoading,isError}= useSelector(state=>state.user)
         { name: "Forms Clients", path: "/admin/forms", icon: FaHandshake  },
         { name: "Package Clients", path: "/admin/forms/packages", icon: TbPackages },
         { name: "Lead Rate", path: "/admin/forms/lead-rate", icon: MdOutlineCurrencyRupee  },
+        { name: "Whatspp Qr", path: "/admin/forms/whatsaap_qr", icon: IoLogoWhatsapp  },
 
         // { name: "Review User", path: "/admin/forms/user", icon: Users },
 
