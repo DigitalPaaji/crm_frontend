@@ -88,7 +88,7 @@ const {info,isLoading,isError}= useSelector(state=>state.user)
       links: [
         
         { name: "Review Clients", path: "/admin/review", icon: FaHandshake  },
-        { name: "Review User", path: "/admin/review/user", icon: Users },
+        // { name: "Review User", path: "/admin/review/user", icon: Users },
 
       ]
     },
